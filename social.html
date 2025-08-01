@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PulpoSocial NFT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🌐 PulpoSocial NFT</h1>
+  <p>Red social Web3 donde los usuarios pueden crear, compartir y vender contenido como NFT.</p>
+
+  <section style="margin-top: 20px;">
+    <h2>📸 Subir Post</h2>
+    <form id="uploadForm">
+      <input type="file" id="image" accept="image/*" required><br>
+      <input type="text" id="caption" placeholder="Descripción..." required><br>
+      <button type="submit">Publicar</button>
+    </form>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>🖼️ Mintear como NFT</h2>
+    <p>Cuando publiques una imagen, podrás convertirla en NFT directamente en Solana Devnet (versión demo).</p>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>💰 Contenido Exclusivo NFT</h2>
+    <p>Este contenido solo está disponible si posees el NFT:</p>
+    <div id="exclusive-content" style="display: none;">
+      <img src="assets/plot2.png" alt="Contenido exclusivo" style="max-width:300px;">
+      <p>¡Gracias por tener el NFT! 🎉</p>
+    </div>
+    <button onclick="document.getElementById('exclusive-content').style.display='block'">🔓 Ver si tengo acceso</button>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>💬 Comentarios y Likes con $BORI</h2>
+    <div class="card-nft">
+      <img src="assets/plot1.png" alt="Post" style="max-width:300px;">
+      <p>Este post puede recibir reacciones con tu token $BORI</p>
+      <button onclick="alert('❤️ Like enviado usando $BORI (demo)')">❤️ Like</button>
+      <input placeholder="💬 Escribe un comentario..." />
+      <button onclick="alert('Comentario enviado con $BORI (demo)')">Enviar</button>
+    </div>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>📊 Ranking de creadores</h2>
+    <ul style="list-style: none;">
+      <li>🥇 @PulpoX - 54 NFTs</li>
+      <li>🥈 @LaPulpera - 38 NFTs</li>
+      <li>🥉 @CrackOficial - 29 NFTs</li>
+    </ul>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>🧠 Generador de imágenes con IA</h2>
+    <input type="text" id="iaPrompt" placeholder="Ej: Pulpo con corona en la ciudad" />
+    <button onclick="alert('🧠 Imagen generada: ' + document.getElementById('iaPrompt').value)">Generar Imagen</button>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>🎁 Lootbox diaria</h2>
+    <button onclick="alert('🎉 Has recibido una lootbox con NFT sorpresa (demo)')">Reclamar lootbox</button>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>🗺️ SnapMap Social</h2>
+    <img src="assets/social-map.png" alt="Mapa social" style="width:100%; max-width:600px; border-radius:10px;">
+    <p>Puntos activos: zonas con usuarios publicando NFT en vivo</p>
+  </section>
+
+  <section style="margin-top: 40px;">
+    <h2>🖼️ Últimos posts</h2>
+    <div id="socialFeed"></div>
+  </section>
+
+  <script src="scripts/social_upload.js"></script>
+</body>
+</html>

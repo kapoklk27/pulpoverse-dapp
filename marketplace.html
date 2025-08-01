@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulpoverse Marketplace</title>
+  <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+  <header>
+    <h1>PULPOVERSE MARKETPLACE</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Inventory</a>
+      <a href="#">PulpoBox</a>
+      <a href="#">Marketplace</a>
+    </nav>
+  </header>
+  <main>
+    <div class="filters">
+      <input type="text" placeholder="Search item...">
+      <select>
+        <option value="all">All Types</option>
+        <option value="skin">Skin</option>
+        <option value="item">Item</option>
+        <option value="vehicle">Vehicle</option>
+        <option value="role">Role</option>
+      </select>
+    </div>
+    <div class="items">
+      <div class="item-card">
+        <img src="https://via.placeholder.com/150" alt="Item Image">
+        <h3>Pulpo Skin: Golden</h3>
+        <p>Price: 10 BORI</p>
+        <button>Buy Now</button>
+        <button onclick="makeOffer()">Make Offer</button>
+      </div>
+      <div class="item-card">
+        <img src="https://via.placeholder.com/150" alt="Item Image">
+        <h3>Pulpo Jetpack</h3>
+        <p>Price: 25 BORI</p>
+        <button>Buy Now</button>
+        <button onclick="makeOffer()">Make Offer</button>
+      </div>
+    </div>
+
+    <section class="auction-area">
+      <h2>🔥 Authorized Auctions Only</h2>
+      <p><em>Only verified users can start auctions. All users can bid.</em></p>
+      <div class="auction-card">
+        <h3>🏝️ Pulpo Island Plot</h3>
+        <p>Current Bid: <strong>60 BORI</strong></p>
+        <input type="number" placeholder="Your Bid (BORI)">
+        <button>Place Bid</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function makeOffer() {
+      alert("Offer system coming soon. This will open a modal to submit your custom price.");
+    }
+  </script>
+</body>
+</html>

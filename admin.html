@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Admin Panel - NFT JSON Editor</h1>
+    <textarea id="jsonData" style="width:90%;height:300px;"></textarea><br>
+    <button onclick="saveJSON()">💾 Save JSON</button>
+  </div>
+  <script>
+    function saveJSON() {
+      const data = document.getElementById("jsonData").value;
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = "nfts_updated.json";
+      a.click();
+    }
+  </script>
+</body>
+</html>

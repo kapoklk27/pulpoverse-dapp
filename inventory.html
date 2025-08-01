@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulpoverse Inventory</title>
+  <link rel="stylesheet" href="inventory.css">
+</head>
+<body>
+  <header>
+    <h1>🎒 Pulpoverse Inventory</h1>
+    <nav>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="pulpobox.html">PulpoBox</a>
+      <a href="inventory.html" class="active">Inventory</a>
+    </nav>
+  </header>
+  <main>
+    <section class="inventory-grid">
+      <div class="item">
+        <img src="https://via.placeholder.com/180" alt="Skin Gold">
+        <h3>Golden Pulpo Skin</h3>
+        <p>Legendary</p>
+      </div>
+      <div class="item">
+        <img src="https://via.placeholder.com/180" alt="Jetpack">
+        <h3>Pulpo Jetpack</h3>
+        <p>Rare</p>
+      </div>
+      <div class="item">
+        <img src="https://via.placeholder.com/180" alt="Mystery Box">
+        <h3>PulpoBox</h3>
+        <p>Consumable</p>
+        <button onclick="burnBox()">🎁 Open</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function burnBox() {
+      alert("🔁 PulpoBox opened. NFT will be burned and replaced with reward!");
+      // Aquí se conectará la lógica real: burn + mint reward NFT
+    }
+  </script>
+</body>
+</html>

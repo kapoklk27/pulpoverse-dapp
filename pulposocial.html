@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PulpoSocial NFT</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body style="background-color: black; color: #b300ff; font-family: sans-serif;">
+  <header style="padding: 1rem; border-bottom: 1px solid #b300ff;">
+    <h1>PulpoSocial NFT</h1>
+    <p style="color:white;">Share your looks, NFTs & moments in Pulpoverse</p>
+  </header>
+
+  <main style="padding: 2rem;">
+    <section style="margin-bottom: 2rem;">
+      <h2>📸 Create a New Post</h2>
+      <input type="text" id="postText" placeholder="Say something..." style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;"><br><br>
+      <input type="file" id="postImage" accept="image/*" /><br><br>
+      <button onclick="createPost()" style="background: #b300ff; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 10px;">Post</button>
+    </section>
+
+    <section id="feed">
+      <h2>📰 Latest Posts</h2>
+      <div id="postList" style="margin-top: 1rem;"></div>
+    </section>
+  </main>
+
+  <script>
+    function createPost() {
+      const text = document.getElementById('postText').value;
+      const fileInput = document.getElementById('postImage');
+      const file = fileInput.files[0];
+      if (!file) return alert('Please select an image.');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const postHTML = `
+          <div style="border: 1px solid #b300ff; padding: 1rem; margin-bottom: 1rem;">
+            <img src="\${e.target.result}" alt="Post Image" style="width: 100%; max-height: 300px; object-fit: cover;"><br><br>
+            <p style="color:white;">\${text}</p>
+          </div>
+        `;
+        document.getElementById('postList').innerHTML = postHTML + document.getElementById('postList').innerHTML;
+        fileInput.value = '';
+        document.getElementById('postText').value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

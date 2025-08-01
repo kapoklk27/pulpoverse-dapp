@@ -1,0 +1,46 @@
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #101010;
+  color: white;
+}
+header {
+  background-color: #1a1a1a;
+  padding: 20px;
+  text-align: center;
+}
+nav a {
+  color: #00ffff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+nav .active {
+  font-weight: bold;
+}
+main {
+  padding: 30px;
+}
+section.intro, section.steps, section.application {
+  margin-bottom: 40px;
+}
+h2, h3 {
+  color: #00ffff;
+}
+form input, form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: none;
+}
+button {
+  background-color: #00ffff;
+  color: black;
+  padding: 10px 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}

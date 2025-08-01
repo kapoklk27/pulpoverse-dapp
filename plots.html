@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pulpoverse Land Plots</title>
+    <link rel="stylesheet" href="marketplace.css">
+    <style>
+        body {
+            background: url('assets/bg-island-octopus.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+        .plots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 100px;
+        }
+        .plot-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #9f3df9;
+            border-radius: 15px;
+            width: 280px;
+            margin: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        .plot-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .plot-card button {
+            background: #9f3df9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌴 Terrenos en Pulpoverse 🐙</h1>
+    <div class="plots-container">
+        <div class="plot-card">
+            <img src="assets/plot1.png" alt="Terreno 1">
+            <h3>Distrito Coral - Lote 18</h3>
+            <p>Disponible para compra</p>
+            <button>Make Offer</button><br><button style="margin-top:10px;background:#00d084;">Buy Now</button>
+        </div>
+        <div class="plot-card">
+            <img src="assets/plot2.png" alt="Terreno 2">
+            <h3>Distrito Neón - Lote 34</h3>
+            <p>Disponible para subasta</p>
+            <button>Ver Subasta</button><br><button style="margin-top:10px;background:#00d084;">Buy Now</button>
+        </div>
+    </div>
+</body>
+</html>

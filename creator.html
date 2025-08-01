@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pulpoverse Creator Mirror™</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 20px;
+            color: #9f3df9;
+        }
+        .creator-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin: 20px;
+        }
+        .character-preview {
+            background: #111;
+            padding: 20px;
+            border: 2px solid #9f3df9;
+            border-radius: 15px;
+        }
+        .character-preview img {
+            max-width: 280px;
+            border-radius: 10px;
+        }
+        .controls {
+            text-align: left;
+            margin-top: 20px;
+        }
+        .controls select, .controls button {
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+        .controls button {
+            background: #00d084;
+            color: white;
+            cursor: pointer;
+        }
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 Pulpoverse Creator Mirror™</h1>
+    <div class="creator-container">
+        <div class="character-preview">
+            <img id="characterImage" src="assets/pulpo-outfit1.png" alt="Character">
+            <canvas id="captureCanvas" width="512" height="512"></canvas>
+            <br><button onclick="captureScreenshot()">📸 Take Screenshot</button>
+        </div>
+        <div class="controls">
+            <label>👕 Outfit:</label><br>
+            <select id="outfitSelector" onchange="changeOutfit()">
+                <option value="outfit1">Urban Hoodie</option>
+                <option value="outfit2">Cyber Samurai</option>
+                <option value="outfit3">Luxury Streetwear</option>
+            </select>
+            <br>
+            <label>🌆 Background:</label><br>
+            <select id="bgSelector" onchange="changeBackground()">
+                <option value="bg1">Pulpo Island</option>
+                <option value="bg2">Neon City</option>
+                <option value="bg3">Glitchverse</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        const characterImage = document.getElementById('characterImage');
+        const canvas = document.getElementById('captureCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function changeOutfit() {
+            const outfit = document.getElementById("outfitSelector").value;
+            characterImage.src = "assets/pulpo-" + outfit + ".png";
+        }
+
+        function changeBackground() {
+            const bg = document.getElementById("bgSelector").value;
+            document.body.style.backgroundImage = "url('assets/bg-" + bg + ".jpg')";
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundPosition = "center";
+        }
+
+        function captureScreenshot() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const img = new Image();
+            img.crossOrigin = "Anonymous";
+            img.src = characterImage.src;
+            img.onload = () => {
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const link = document.createElement("a");
+                link.download = "Pulpoverse_Creator_Shot.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            };
+        }
+    </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    fetch("inventory_demo.json")
+        .then(response => response.json())
+        .then(data => {
+            const outfitSelect = document.getElementById("outfitSelector");
+            const bgSelect = document.getElementById("bgSelector");
+
+            outfitSelect.innerHTML = "";
+            bgSelect.innerHTML = "";
+
+            data.hoodies.forEach(h => {
+                const opt = document.createElement("option");
+                opt.value = h;
+                opt.textContent = h.replace("-", " ").toUpperCase();
+                outfitSelect.appendChild(opt);
+            });
+
+            data.backgrounds.forEach(b => {
+                const opt = document.createElement("option");
+                opt.value = b;
+                opt.textContent = b.replace("-", " ").toUpperCase();
+                bgSelect.appendChild(opt);
+            });
+
+            // Load initial values
+            changeOutfit();
+            changeBackground();
+        });
+});
+</script>
+
+</body>
+</html>

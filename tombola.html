@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulpoverse Tómbola</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background-color: #0d0d0d; color: white; font-family: Arial, sans-serif; padding: 2rem; }
+    .tombola-box { max-width: 800px; margin: auto; background: #1a1a1a; border-radius: 12px; padding: 2rem; box-shadow: 0 0 12px #00ffff33; }
+    .ticket-counter { font-size: 2rem; margin-bottom: 1rem; }
+    .rewards, .winners { margin-top: 2rem; }
+    .rewards h3, .winners h3 { border-bottom: 1px solid #444; padding-bottom: 0.5rem; }
+    .reward-item, .winner-item { background: #222; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="tombola-box">
+    <h1>🎰 Pulpoverse Lucky Tómbola™</h1>
+    <div class="ticket-counter">🎟️ Tickets vendidos: <span id="ticket-count">0</span> / 1000</div>
+    <button onclick="viewMyTickets()">🔍 Ver mis tickets</button>
+
+    <div class="rewards">
+      <h3>🎁 Posibles Recompensas</h3>
+      <div id="reward-list"></div>
+    </div>
+
+    <div class="winners">
+      <h3>🏆 Últimos Ganadores</h3>
+      <div id="winner-list"></div>
+    </div>
+  </div>
+
+  <script>
+    async function loadTombolaData() {
+      const entries = await fetch('data/entries.json').then(res => res.json());
+      const rewards = await fetch('data/rewards_pool.json').then(res => res.json());
+      const winners = await fetch('data/winners_log.json').then(res => res.json());
+
+      document.getElementById('ticket-count').textContent = entries.entries.length;
+
+      const rewardList = document.getElementById('reward-list');
+      rewards.pool.forEach(r => {
+        const el = document.createElement('div');
+        el.className = 'reward-item';
+        el.textContent = `🎲 ${r.type.toUpperCase()} - ${r.name || r.amount || r.title || r.zone} [${r.rarity}]`;
+        rewardList.appendChild(el);
+      });
+
+      const winnerList = document.getElementById('winner-list');
+      winners.history.slice(-5).reverse().forEach(w => {
+        const el = document.createElement('div');
+        el.className = 'winner-item';
+        el.textContent = `🏅 ${w.wallet} ganó ${w.reward}`;
+        winnerList.appendChild(el);
+      });
+    }
+
+    function viewMyTickets() {
+      const wallet = prompt("Introduce tu wallet:");
+      fetch('data/entries.json')
+        .then(res => res.json())
+        .then(data => {
+          const count = data.entries.filter(e => e.wallet === wallet).length;
+          alert(`🎟️ Esta wallet tiene ${count} ticket(s) en esta ronda.`);
+        });
+    }
+
+    loadTombolaData();
+  </script>
+</body>
+</html>
